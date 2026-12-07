@@ -1,10 +1,10 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11, <4.0"
 resolution-markers = [
     "python_full_version >= '3.14'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
-    "(python_full_version < '3.14' and sys_platform != 'emscripten') or (python_full_version < '3.12' and sys_platform == 'emscripten')",
+    "python_full_version < '3.12' or (python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten')",
 ]
 
 [[package]]
@@ -2442,7 +2442,7 @@ wheels = [
 
 [[package]]
 name = "zscaler-mcp"
-version = "0.15.3"
+version = "0.15.4"
 source = { editable = "." }
 dependencies = [
     { name = "authlib" },
@@ -2512,7 +2512,7 @@ provides-extras = ["dev", "gcp", "aws"]
 
 [[package]]
 name = "zscaler-sdk-python"
-version = "1.9.43"
+version = "1.11.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aenum" },
@@ -2529,9 +2529,9 @@ dependencies = [
     { name = "requests" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c9/df/593b004f31cd65b295d1ed0c43dbd412e0fcc8b84d0687c199710a474fbd/zscaler_sdk_python-1.9.43.tar.gz", hash = "sha256:f192d19c1cec6cb16a62b17db08048a73b03ee319a04e891d5389c7844ee3d9e", size = 785320, upload-time = "2026-08-19T14:51:27.689Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3d/69/f93d3362006ec3fd28849fcde19cf9dc6378a400374d344a77a30f249940/zscaler_sdk_python-1.11.6.tar.gz", hash = "sha256:24a5365b4a588f52ec185f11447be201791a99c627295ad65b9fb2a7e06e572b", size = 787627, upload-time = "2026-12-03T22:59:58.973Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9d/ef/d688a224c9c97b7c8b56efbc55cd5f483cc8468fd3385eb567537fbeafb9/zscaler_sdk_python-1.9.43-py3-none-any.whl", hash = "sha256:754749a370acaeddc0d1eba6d9f54734f6854e3e813ef12be6dc063bf178569c", size = 1517666, upload-time = "2026-08-19T14:51:25.935Z" },
+    { url = "https://files.pythonhosted.org/packages/36/54/b8d1f40725ab62ccf263eac9f46ea77566352bc86f80d7d8b66144aa725f/zscaler_sdk_python-1.11.6-py3-none-any.whl", hash = "sha256:83277fb1c49a09344a3851b4f4beff1e6f3250e826dbc53169208a86b38aba52", size = 1519811, upload-time = "2026-12-03T22:59:57.475Z" },
 ]
 
 [[package]]
