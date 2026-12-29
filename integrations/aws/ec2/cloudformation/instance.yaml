@@ -3,7 +3,7 @@ Description: >-
   Zscaler MCP Server on EC2 — Workload nested stack. Provisions one Amazon
   Linux 2023 EC2 instance running the MCP server as a systemd service,
   fronted by an Application Load Balancer with optional ACM TLS. The
-  zscaler-mcp-server package is installed from PyPI (no container) via
+  zscaler-mcp package is installed from PyPI (no container) via
   cloud-init — same pattern as the Azure VM deployment, just AWS-native.
 
 Parameters:

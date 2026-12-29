@@ -206,10 +206,10 @@ Install using uv (recommended)
 
 .. code-block:: bash
 
-   uv tool install zscaler-mcp-server
+   uv tool install zscaler-mcp
 
 .. note::
-   This method requires the package to be published to PyPI. Currently, this package is in development and not yet published. Use one of the source installation methods below.
+   The PyPI package to install is ``zscaler-mcp``. ``zscaler-mcp-server`` is the name of the GitHub repository and the Docker image.
 
 Install from source using uv (development)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -233,7 +233,7 @@ Install using make (convenience)
    make install-dev
 
 .. tip::
-   If ``zscaler-mcp-server`` isn't found, update your shell PATH.
+   If ``zscaler-mcp`` isn't found, update your shell PATH.
 
 For installation via code editors/assistants, see the :ref:`using-the-mcp-server-with-agents` section below.
 
@@ -450,7 +450,7 @@ Using `uvx` (recommended)
      "mcpServers": {
        "zscaler-mcp-server": {
          "command": "uvx",
-         "args": ["--env-file", "/path/to/.env", "zscaler-mcp-server"]
+         "args": ["--env-file", "/path/to/.env", "zscaler-mcp"]
        }
      }
    }
@@ -466,7 +466,7 @@ With Service Selection
          "command": "uvx",
          "args": [
            "--env-file", "/path/to/.env",
-           "zscaler-mcp-server",
+           "zscaler-mcp",
            "--services", "zia,zpa,zdx"
          ]
        }
@@ -482,7 +482,7 @@ Using Individual Environment Variables
      "mcpServers": {
        "zscaler-mcp-server": {
          "command": "uvx",
-         "args": ["zscaler-mcp-server"],
+         "args": ["zscaler-mcp"],
          "env": {
            "ZSCALER_CLIENT_ID": "your-client-id",
            "ZSCALER_CLIENT_SECRET": "your-client-secret",

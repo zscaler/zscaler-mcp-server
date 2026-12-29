@@ -6,6 +6,16 @@ Release Notes
 Zscaler Integrations MCP Server Changelog
 ------------------------------------------
 
+## 0.15.5 (December 29, 2026)
+
+### Notes
+
+- Python Versions: **v3.11, v3.12, v3.13, v3.14**
+
+### Bug Fixes
+
+**Corrected the PyPI package name in the installation docs.** The package is ``zscaler-mcp``, but the getting started, VS Code, AWS EC2 and Azure pages referred to it as ``zscaler-mcp-server``, which is the name of the GitHub repository and Docker image. **If you copied a ``uvx`` or ``uv tool install`` command from those pages, change the package name to ``zscaler-mcp``.** No server code changed.
+
 ## 0.15.4 (August 18, 2026)
 
 ### Notes

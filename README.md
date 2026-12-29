@@ -614,7 +614,7 @@ make install-dev
 ```
 
 > [!TIP]
-> If `zscaler-mcp-server` isn't found, update your shell PATH.
+> If `zscaler-mcp` isn't found, update your shell PATH.
 
 For installation via code editors/assistants, see the [Using the MCP Server with Agents](#using-the-mcp-server-with-agents) section below.
 

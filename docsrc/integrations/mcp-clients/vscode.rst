@@ -18,7 +18,7 @@ Install and configure
      "mcpServers": {
        "zscaler-mcp-server": {
          "command": "uvx",
-         "args": ["--env-file", "/path/to/.env", "zscaler-mcp-server"]
+         "args": ["--env-file", "/path/to/.env", "zscaler-mcp"]
        }
      }
    }
@@ -37,7 +37,7 @@ With service selection
          "command": "uvx",
          "args": [
            "--env-file", "/path/to/.env",
-           "zscaler-mcp-server",
+           "zscaler-mcp",
            "--services", "zia,zpa"
          ]
        }

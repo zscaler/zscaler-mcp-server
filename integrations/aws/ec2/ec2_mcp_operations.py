@@ -3,7 +3,7 @@
 
 Sibling of ``integrations/aws/ecs-fargate/ecs_fargate_mcp_operations.py``.
 Where that script runs the MCP server as a container on ECS-Fargate, **this**
-script installs the ``zscaler-mcp-server`` Python package straight from PyPI
+script installs the ``zscaler-mcp`` Python package straight from PyPI
 onto an Amazon Linux 2023 EC2 instance, manages it via systemd, and fronts it
 with an Application Load Balancer with an ACM TLS certificate — same public
 HTTPS topology, no container runtime needed.
