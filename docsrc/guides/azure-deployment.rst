@@ -19,7 +19,7 @@ This guide walks you through deploying the Zscaler Integrations MCP Server to Mi
      - GA
    * - **Azure Virtual Machine**
      - Ubuntu 22.04, self-managed
-     - PyPI: ``zscaler-mcp-server``
+     - PyPI: ``zscaler-mcp``
      - GA
    * - **Azure Kubernetes Service (AKS)**
      - Kubernetes Deployment + LoadBalancer Service
@@ -165,7 +165,7 @@ VM Deployment
 ▶ **Walkthrough:** `Zscaler MCP Server and Azure VM (Wistia) <https://zscaler.wistia.com/medias/7zz9cvhga2>`__
 
 
-Ubuntu 22.04 VM with the MCP server installed from PyPI (``zscaler-mcp-server``) and managed by ``systemd``.
+Ubuntu 22.04 VM with the MCP server installed from PyPI (``zscaler-mcp``) and managed by ``systemd``.
 
 - **Self-managed** — full control over the VM (SSH, packages, updates)
 - **systemd service** — automatic startup and restart on failure

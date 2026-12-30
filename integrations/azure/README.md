@@ -20,7 +20,7 @@ End-to-end walkthrough of every deployment target in this guide — Container Ap
 | Target | Description | Image/Package | Status |
 |--------|-------------|---------------|--------|
 | **Azure Container Apps** | Managed, serverless containers | Docker Hub: `zscaler/zscaler-mcp-server:latest` | GA |
-| **Azure Virtual Machine** | Ubuntu 22.04, self-managed | PyPI: `zscaler-mcp-server` | GA |
+| **Azure Virtual Machine** | Ubuntu 22.04, self-managed | PyPI: `zscaler-mcp` | GA |
 | **Azure Kubernetes Service (AKS)** | Kubernetes Deployment + LoadBalancer Service | Docker Hub: `zscaler/zscaler-mcp-server:latest` | **Preview** |
 
 Container Apps and VM use Azure Key Vault for secure credential storage and support all five authentication modes. AKS is in **Preview**: it now supports **Azure Key Vault via Workload Identity Federation + the Key Vault CSI driver as the default credential storage path** (with a plain env-var fallback for PoCs), and supports the `jwt`, `api-key`, `zscaler`, and `none` auth modes today. OIDC auth, TLS Ingress, and HPA are still planned for AKS GA.

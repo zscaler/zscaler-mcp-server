@@ -880,7 +880,7 @@ Interactive deployment to Azure via `integrations/azure/azure_mcp_operations.py`
 | Target | Runtime | Image/Package | Status |
 |--------|---------|---------------|--------|
 | **Container Apps** | Managed, serverless | Docker Hub: `zscaler/zscaler-mcp-server:latest` | GA |
-| **Virtual Machine** | Ubuntu 22.04, self-managed | PyPI: `zscaler-mcp-server` | GA |
+| **Virtual Machine** | Ubuntu 22.04, self-managed | PyPI: `zscaler-mcp` | GA |
 | **Azure Kubernetes Service (AKS)** | Kubernetes Deployment + LoadBalancer Service | Docker Hub: `zscaler/zscaler-mcp-server:latest` | **Preview** |
 
 ### Common Features
@@ -901,7 +901,7 @@ Interactive deployment to Azure via `integrations/azure/azure_mcp_operations.py`
 
 - Provisions Ubuntu 22.04 VM (`Standard_B2s` by default)
 - Creates NSG with SSH (22) and MCP port rules
-- Installs Python 3.11, creates venv, installs `zscaler-mcp-server` from PyPI
+- Installs Python 3.11, creates venv, installs `zscaler-mcp` from PyPI
 - Configures systemd service (`zscaler-mcp.service`) for auto-start and restart on failure
 - SSH access via `python azure_mcp_operations.py ssh`
 
@@ -941,7 +941,7 @@ Interactive deployment to Azure via `integrations/azure/azure_mcp_operations.py`
 The VM deployment uses cloud-init to:
 
 1. Install Python 3.11 and create a venv at `/opt/zscaler-mcp/venv`
-2. Install `zscaler-mcp-server` from PyPI
+2. Install `zscaler-mcp` from PyPI
 3. Write environment variables to `/opt/zscaler-mcp/env`
 4. Create and enable `zscaler-mcp.service` systemd unit
 5. Start the service

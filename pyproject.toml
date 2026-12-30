@@ -43,10 +43,15 @@ dependencies = [
     # HTTP transport + auth middleware stack (parity with v1).
     "uvicorn>=0.30.0",
     "starlette>=0.40.0",
-    # JWT auth mode (external IdP via JWKS).
-    "PyJWT[crypto]>=2.8.0",
+    # JWT auth mode (external IdP via JWKS). Security floor: earlier releases
+    # have critical and high severity advisories.
+    "PyJWT[crypto]>=2.15.0",
     # Zscaler-mode credential validation against /oauth2/v1/token.
     "requests>=2.31.0",
+    # Not imported directly; `requests` pulls it in. Security floor: earlier
+    # bundles trust root CAs with compromised keys (CVE-2026-144304). It is
+    # declared here because the .mcpb bundle ships pyproject.toml, not uv.lock.
+    "certifi>=2026.10.18",
     # Output sanitization (HTML / Markdown stripping).
     "bleach>=6.2.0",
     # Exact token accounting (o200k_base). Token usage is a NATIVE, always-on
@@ -56,15 +61,7 @@ dependencies = [
     # Country-name/ISO-code → Zscaler COUNTRY_XX conversion (ZTW IP destination
     # groups by-country, ZIA locations, …). Same dependency v1 uses.
     "pycountry>=24.0.0",
-    "authlib>=1.7.2",
     "cryptography>=50.0.0",
-    "fastapi>=0.141.1",
-    "huggingface-hub>=1.26.0",
-    "jiter>=0.16.0",
-    "langsmith>=0.10.15",
-    "openai>=2.53.0",
-    "posthog>=7.37.4",
-    "zstandard>=0.25.0",
 ]
 
 [project.optional-dependencies]

@@ -1,6 +1,6 @@
 # Zscaler MCP Server on AWS EC2
 
-Deploy the [Zscaler MCP Server](https://github.com/zscaler/zscaler-mcp-server) on a single **Amazon Linux 2023 EC2 instance**, fronted by an Application Load Balancer with TLS termination. The server is installed straight from PyPI (`pip install zscaler-mcp-server`) — **no container runtime, no Docker, no Kubernetes** — and managed by `systemd`. Same end-result topology as the sibling [`../ecs-fargate/`](../ecs-fargate/) deployment, just on a plain VM. Same Python orchestrator UX, same CloudFormation pattern, same 7-client auto-config.
+Deploy the [Zscaler MCP Server](https://github.com/zscaler/zscaler-mcp-server) on a single **Amazon Linux 2023 EC2 instance**, fronted by an Application Load Balancer with TLS termination. The server is installed straight from PyPI (`pip install zscaler-mcp`) — **no container runtime, no Docker, no Kubernetes** — and managed by `systemd`. Same end-result topology as the sibling [`../ecs-fargate/`](../ecs-fargate/) deployment, just on a plain VM. Same Python orchestrator UX, same CloudFormation pattern, same 7-client auto-config.
 
 > **When to use this deployment**
 > You want the lightest-weight self-hosted option: no container hosting service to learn, no Kubernetes, full SSH/SSM access to the box, and a server you can debug with familiar tools (`journalctl`, `top`, `python3`). The trade-off is that scaling is manual — bump the instance type, or migrate to ECS-Fargate/EKS when you need horizontal scaling.
@@ -33,7 +33,7 @@ What the stack creates:
 - **VPC** (optional): 2 public + 2 private subnets across 2 AZs, IGW, single NAT gateway. Or attach to an existing VPC.
 - **ALB**: HTTPS listener (with optional ACM TLS), HTTP→HTTPS redirect, target group registered with the EC2 instance.
 - **ACM cert + Route53 alias** (AcmManaged mode): full DNS-validated certificate, all in the same stack.
-- **EC2 instance** (default `t3.small`, 16 GiB encrypted gp3 root): cloud-init installs Python, creates a venv, `pip install zscaler-mcp-server`, writes a launcher + systemd unit, and starts the service.
+- **EC2 instance** (default `t3.small`, 16 GiB encrypted gp3 root): cloud-init installs Python, creates a venv, `pip install zscaler-mcp`, writes a launcher + systemd unit, and starts the service.
 - **IAM instance profile**: scoped `secretsmanager:GetSecretValue` on the specific secret + SSM Managed Instance Core + CloudWatch Agent.
 - **CloudWatch Agent**: forwards three streams to a single dedicated log group (`/aws/ec2/<prefix>`): `bootstrap-<instance-id>` (cloud-init / pip-install output from `/var/log/zscaler-mcp-bootstrap.log`), `mcp-server-<instance-id>` (MCP service stdout/stderr from `/var/log/zscaler-mcp/server.log`, written by a journald → file bridge unit), and `system-<instance-id>` (`/var/log/messages`).
 - **Security groups**: ALB SG (80/443 from 0.0.0.0/0); Instance SG (8000 from ALB SG, optional SSH from operator CIDR).
