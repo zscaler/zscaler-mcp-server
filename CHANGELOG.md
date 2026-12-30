@@ -10,6 +10,8 @@
 
 - **Corrected the PyPI package name in the installation docs.** The package is `zscaler-mcp`, but the getting started, VS Code, AWS EC2 and Azure pages referred to it as `zscaler-mcp-server`, which is the name of the GitHub repository and Docker image. **If you copied a `uvx` or `uv tool install` command from those pages, change the package name to `zscaler-mcp`.** No server code changed.
 
+- [Issue #117](https://github.com/zscaler/zscaler-mcp-server/issues/117) - **Updated dependencies with published security advisories.** The Docker image and lockfiles now use fixed versions of `certifi`, `PyJWT`, `urllib3`, `mcp` and others, and the package now requires `certifi` 2026.10.18 or later and `PyJWT` 2.15.0 or later. Eight dependencies the server never used are gone (`authlib`, `fastapi`, `huggingface-hub`, `jiter`, `langsmith`, `openai`, `posthog`, `zstandard`), along with the unused `poetry.lock`. **Docker users should pull the new image, and Claude Desktop users should install the updated extension.**
+
 ## 0.15.4 (August 18, 2026)
 
 ### Notes
