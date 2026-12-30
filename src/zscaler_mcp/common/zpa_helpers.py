@@ -151,7 +151,12 @@ def convert_v2_to_sdk_format(conditions: Any) -> list[Union[tuple, list]]:
         converted: list[Union[tuple, list]] = []
         for cond in conditions:
             operator = cond.get("operator", "OR").upper()
-            operands = cond.get("operands", [])
+            if "operands" in cond:
+                operands = cond.get("operands") or []
+            elif "object_type" in cond or "objectType" in cond:
+                operands = [cond]
+            else:
+                operands = []
             for operand in operands:
                 obj_type = (operand.get("objectType") or operand.get("object_type") or "").lower()
                 values = operand.get("values", [])
@@ -177,6 +182,13 @@ def convert_v2_to_sdk_format(conditions: Any) -> list[Union[tuple, list]]:
                     continue
                 if "lhs" in operand and "rhs" in operand:
                     converted.append((obj_type, operand["lhs"], operand["rhs"]))
+        if not converted:
+            raise ValueError(
+                "No valid conditions could be extracted from conditions input. "
+                "Expected a list of condition dicts with 'operands' (e.g. "
+                "{'operator': 'OR', 'operands': [{'object_type': ..., 'values': ...}]}), "
+                "flat operand dicts with 'object_type'/'objectType', or SDK tuples."
+            )
         return converted
 
     raise ValueError(f"Unsupported conditions format: {type(conditions)}")
