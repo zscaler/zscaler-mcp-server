@@ -58,7 +58,17 @@ def validate_and_convert_country_code(country_input: str) -> str:
     except Exception:  # pragma: no cover - fuzzy search can raise on no match
         countries = None
     if countries:
-        return f"COUNTRY_{countries[0].alpha_2}"
+        candidates = sorted({c.alpha_2 for c in countries})
+        if len(candidates) > 1:
+            # https://github.com/zscaler/zscaler-mcp-server/issues/108 - silently
+            # returning the first fuzzy match bakes the wrong country into a policy
+            # rule ("Korea" -> KP when the caller may mean KR); ask for a real code.
+            names = ", ".join(f"{c.name} ({c.alpha_2})" for c in countries[:5])
+            raise ValueError(
+                f"Ambiguous country {country_input!r}: matches {names}. "
+                "Use an ISO alpha-2 code such as 'KR' or 'KP'."
+            )
+        return f"COUNTRY_{candidates[0]}"
 
     raise ValueError(f"Could not find country: {country_input}")
 

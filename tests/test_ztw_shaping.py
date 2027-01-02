@@ -30,6 +30,14 @@ def test_country_helper_rejects_unknown():
         validate_and_convert_country_code("Notalandia")
 
 
+def test_country_helper_rejects_ambiguous_fuzzy_matches():
+    # https://github.com/zscaler/zscaler-mcp-server/issues/108
+    # "Korea" fuzzily matches both KP and KR; silently returning the first
+    # would bake the wrong country into a policy rule.
+    with pytest.raises(ValueError, match="Ambiguous"):
+        validate_and_convert_country_code("Korea")
+
+
 # =============================================================================
 # IP destination groups
 # =============================================================================
